@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Slide Kedua 🎵</title>
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+    body {
+        font-family: 'Poppins', sans-serif;
+        background: linear-gradient(to right, #ffb6c1, #ff69b4);
+        color: #fff;
+        text-align: center;
+        padding: 50px;
+    }
+
+    @keyframes slideDown {
+        from { opacity: 0; transform: translateY(-50px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    .reveal {
+        opacity: 0;
+        animation: slideDown 1s forwards;
+    }
+
+    /* delay tiap elemen supaya muncul berurutan */
+    .reveal:nth-child(1) { animation-delay: 0.5s; }
+    .reveal:nth-child(2) { animation-delay: 1.2s; }
+    .reveal:nth-child(3) { animation-delay: 2s; }
+    .reveal:nth-child(4) { animation-delay: 2.8s; }
+
+    h1 {
+        font-family: 'Pacifico', cursive;
+        font-size: 40px;
+        margin-bottom: 30px;
+        text-shadow: 2px 2px 6px rgba(0,0,0,0.3);
+    }
+
+    h2 {
+        font-size: 22px;
+        margin-bottom: 30px;
+        font-weight: 300;
+    }
+
+    img {
+        max-width: 300px;
+        border-radius: 20px;
+        box-shadow: 0 8px 16px rgba(0,0,0,0.4);
+        margin-bottom: 30px;
+    }
+</style>
+</head>
+<body>
+
+<!-- Elemen muncul dari atas ke bawah satu-satu -->
+<h1 class="reveal">🎂 Selamat Ulang Tahun 🎂</h1>
+<h2 class="reveal">Semoga di hari istimewa ini, semua mimpimu semakin dekat ✨</h2>
+<img class="reveal" src="fotonya.png" alt="Foto Ulang Tahun">
+<h2 class="reveal">Wish you all the best 💕 Fighting cantik!</h2>
+
+<!-- Musik -->
+<audio loop>
+    <source src="videoplayback.m4a" type="audio/mp4">
+    Browser kamu tidak mendukung pemutar audio.
+</audio>
+
+<!-- Script agar autoplay dimungkinkan setelah klik -->
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const audio = document.querySelector('audio');
+        audio.muted = true; // Mulai dalam keadaan mute
+        audio.play();       // Browser izinkan karena mute
+
+        // Saat user klik di mana saja, unmute agar suara terdengar
+        document.body.addEventListener('click', function() {
+            audio.muted = false;
+        }, { once: true }); // Hanya sekali, agar tidak berulang
+    });
+</script>
+
+</body>
+</html>
